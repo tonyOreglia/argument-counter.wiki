@@ -73,4 +73,4 @@ In the end, I found [here](https://docs.docker.com/engine/security/seccomp/) tha
 
 Sure enough, there has been no evident difference when including or leaving out this flag. 
 
-
+Next, I'll try expose the debugger to VSCode running on my machine outside of Docker and enable live reload as the code is updated. 
