@@ -18,7 +18,7 @@ nasm -f macho64 -o hello_world.o hello_world.asm
 ld hello_world.o -o hw
 ./hw
 ```
-This works well on a Mac until you need to debug. `gdb` is not able to step through a file linked from a macho64 object file. This blogpost details a similar ordeal [here](https://lord.io/blog/2014/gdb-on-osx/). `nasm` does not support the macho debug format yet.
+This works well on a Mac until you need to debug. `gdb` is not able to step through a file linked from a macho64 object file. This blog post details a similar ordeal [here](https://lord.io/blog/2014/gdb-on-osx/). `nasm` does not support the macho debug format yet.
 
 The blog linked above suggested using a virtual machine to run Linux whose supported assembly language formats have support for debugging via `nasm`. However, I did not want to run a heavy VM when a lighter docker container could do the job. 
 
