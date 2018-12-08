@@ -37,8 +37,14 @@ Breakpoint 1, _start () at hellow.asm:8
 
 For more information about using GDB to debug assembly code, see [here](http://web.cecs.pdx.edu/~apt/cs491/gdb.pdf) and [here](https://www.cs.swarthmore.edu/~newhall/cs31/resources/ia32_gdb.php). Also [here](https://www.cs.umb.edu/~cheungr/cs341/Using_gdb_for_Assembly.pdf)
 
-OK, what is `cap-add` and `security-opt`??
 
+OK, so I had to run Docker with 
+```
+docker run --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
+```
+...What are `cap-add` and `security-opt` actually doing??
+
+### cap-add
 From [Docker Reference](https://docs.docker.com/engine/reference/run/#operator-exclusive-options), the `--cap-add` option allows the user to add Linux capabilities. The option `SYS_PTRACE` enables tracing arbitrary processes using ptrace(2). 
 
 Finally, from the [Linux man page of ptrace](https://www.systutorials.com/docs/linux/man/2-ptrace/): 
@@ -48,11 +54,12 @@ The ptrace() system call provides a means by which one process (the "tracer") m
 
 OK. This makes sense. GDB needs to use ptrace to set breakpoints, but by default, Docker doesn't allow the capability. 
 
-In regards to the other recommended option (`--security-opt seccomp=unconfined`), after a little digging I found that you can override the default labelling scheme for each container by specifying the `--security-opt` flag. See [here](https://docs.docker.com/engine/reference/run/#security-configuration)
+### security-opt seccomp=unconfined
+In regards to the other recommended option (`--security-opt seccomp=unconfined`), after a little digging, I found that you can override the default labelling scheme for each container by specifying the `--security-opt` flag. See [here](https://docs.docker.com/engine/reference/run/#security-configuration)
 
-What is a labeling scheme? 
+What is a labelling scheme in Docker? 
 
-Labels are a mechanism for applying metadata to Docker objects, including:
+Docker labels are a mechanism for applying metadata to Docker objects, including:
 * Images
 * Containers
 * Local daemons
@@ -62,7 +69,7 @@ Labels are a mechanism for applying metadata to Docker objects, including:
 * Swarm services
 
 
-However, I found [here](https://docs.docker.com/engine/security/seccomp/) that `seccomp` profiles require `seccomp 2.2.1` which is not available on Ubuntu 14.04, Debian Wheezy, or Debian Jessie. Since our Docker base image is Debian Jessie this option shouldn't make a difference. 
+In the end, I found [here](https://docs.docker.com/engine/security/seccomp/) that `seccomp` profiles require `seccomp 2.2.1` which is not available on Ubuntu 14.04, Debian Wheezy, or Debian Jessie. Since our Docker base image is [Debian Jessie](https://github.com/tonyOreglia/unique-word-counter/blob/master/Dockerfile#L1) this option shouldn't make a difference. 
 
 Sure enough, there has been no evident difference when including or leaving out this flag. 
 
