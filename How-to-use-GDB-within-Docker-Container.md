@@ -72,5 +72,3 @@ Docker labels are a mechanism for applying metadata to Docker objects, including
 In the end, I found [here](https://docs.docker.com/engine/security/seccomp/) that `seccomp` profiles require `seccomp 2.2.1` which is not available on Ubuntu 14.04, Debian Wheezy, or Debian Jessie. Since our Docker base image is [Debian Jessie](https://github.com/tonyOreglia/unique-word-counter/blob/master/Dockerfile#L1) this option shouldn't make a difference. 
 
 Sure enough, there has been no evident difference when including or leaving out this flag. 
-
-Next, I'll try expose the debugger to VSCode running on my machine outside of Docker and enable live reload as the code is updated. 
