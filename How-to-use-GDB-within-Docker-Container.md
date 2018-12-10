@@ -1,3 +1,7 @@
+### tldr; 
+Run Docker container with the option `--cap-add=SYS_PTRACE` to use `gdb` debugging within the container.
+
+### What Went Wrong
 As described in the [last post](https://github.com/tonyOreglia/unique-word-counter/wiki/Getting-Started), I decided to compile, link and debug the assembly code program within a Linux docker container to enable debugging options not supported on Mac OS. 
 
 However, despite getting all of this set up, `gdb` was still failing to break during execution. It was reporting the following error: '
@@ -6,6 +10,7 @@ warning: Error disabling address space randomization: Operation not permitted
 ```
 Sounds like `gdb` needs control over addressing space, but Docker is not permitting this control.
 
+### How to Fix It
 The suggestion found on [Stack Overflow](https://stackoverflow.com/questions/35860527/warning-error-disabling-address-space-randomization-operation-not-permitted) is to run Docker with option 
 ```
 docker run --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
