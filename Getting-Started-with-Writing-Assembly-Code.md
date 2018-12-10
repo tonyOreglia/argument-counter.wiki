@@ -22,9 +22,9 @@ This works well on a Mac until you need to debug. `gdb` is not able to step thro
 
 The blog linked above suggested using a virtual machine to run Linux whose supported assembly language formats have support for debugging via `nasm`. However, I did not want to run a heavy VM when a lighter docker container could do the job. 
 
-I used this example image for guidance [here](https://github.com/kellyi/nasm-gcc-container). 
+I am going to use this example image for guidance [here](https://github.com/kellyi/nasm-gcc-container).
 
-My goal is to link Visual Studio Code with a live docker container to step through the assembly code while making changes. Update on how I go with that soon ... 
+My goal is to use a live docker container to step through the assembly code. Update on how I go with that soon ... 
 
 
 
