@@ -1,7 +1,13 @@
 ### tldr; 
-Run Docker container with the option `--cap-add=SYS_PTRACE` to use `gdb` debugging within the container.
+Find [Dockerfile here](https://github.com/tonyOreglia/unique-word-counter/blob/master/Dockerfile) that support compiling x86-64 assembly code with `nasm`, linking with `gcc` or `ld`, and debugging with `gdb`
 
-### What Went Wrong
+Run Docker container with the option `--cap-add=SYS_PTRACE` and `--security-opt seccomp=unconfined` to use a fully functional `gdb` debugger within the container.
+e.g.
+```
+docker run --rm -it --cap-add=SYS_PTRACE --security-opt seccomp=unconfined -v "$(current_dir)":/app -w /app <DOCKER-IMAGE-NAME>
+```
+
+### Pitfalls
 As described in the [last post](https://github.com/tonyOreglia/unique-word-counter/wiki/Getting-Started), I decided to compile, link and debug the assembly code program within a Linux docker container to enable debugging options not supported on Mac OS. 
 
 However, despite getting all of this set up, `gdb` was still failing to break during execution. It was reporting the following error: '
@@ -16,7 +22,7 @@ The suggestion found on [Stack Overflow](https://stackoverflow.com/questions/358
 docker run --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
 ```
 
-Sure enough, including these options sorted out `gdb`. From within the Docker container shell: 
+Sure enough, including these options seemed to sort out `gdb`. Using these commands to run the Docker container shell, then using `gdb` enables `gdb breakpoints` to work: 
 ```
 (gdb) disass _start
 Dump of assembler code for function _start:
@@ -33,17 +39,27 @@ End of assembler dump.
 Breakpoint 1 at 0x4000b0: file hellow.asm, line 8.
 (gdb) run
 Starting program: /app/hw
-warning: Error disabling address space randomization: Operation not permitted
-
 Breakpoint 1, _start () at hellow.asm:8
 8         mov rax, 1
 (gdb)
 ```
 
-For more information about using GDB to debug assembly code, see [here](http://web.cecs.pdx.edu/~apt/cs491/gdb.pdf) and [here](https://www.cs.swarthmore.edu/~newhall/cs31/resources/ia32_gdb.php). Also [here](https://www.cs.umb.edu/~cheungr/cs341/Using_gdb_for_Assembly.pdf)
+Unfortunately, there still seemed to be a problem. When attempting to step through a program, I was getting strange behaviour: 
+```
+Breakpoint 1, 0x0000000000400110 in _start ()
+(gdb) s
+Single stepping until exit from function _start,
+which has no line number information.
+```
+
+I could not single step through the function _start.
+
+After some digging, I found the reason for this strange behaviour. I found [here](https://docs.docker.com/engine/security/seccomp/) that `seccomp` profiles require `seccomp 2.2.1` which is not available on Ubuntu 14.04, Debian Wheezy, or Debian Jessie. Since my Docker base image at this time was using [Debian Jessie](https://github.com/tonyOreglia/unique-word-counter/blob/master/Dockerfile#L1) the `seccomp` option was having no effect. 
+
+I was able to resolve this issue by switching my [base image](https://github.com/tonyOreglia/unique-word-counter/blob/master/Dockerfile) to Alpine Linux which supports seccomp 2.2.1. This worked great. See the Makefile [here](https://github.com/tonyOreglia/unique-word-counter/blob/master/Makefile) regarding how to build, run and debug within this type of Docker container.  
 
 
-OK, so I had to run Docker with 
+### Let's dig in a bit deeper, what are these options doing under the hood? 
 ```
 docker run --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
 ```
@@ -74,6 +90,5 @@ Docker labels are a mechanism for applying metadata to Docker objects, including
 * Swarm services
 
 
-In the end, I found [here](https://docs.docker.com/engine/security/seccomp/) that `seccomp` profiles require `seccomp 2.2.1` which is not available on Ubuntu 14.04, Debian Wheezy, or Debian Jessie. Since our Docker base image is [Debian Jessie](https://github.com/tonyOreglia/unique-word-counter/blob/master/Dockerfile#L1) this option shouldn't make a difference. 
-
-Sure enough, there has been no evident difference when including or leaving out this flag. 
+For more information about using GDB to debug assembly code, see [here](http://web.cecs.pdx.edu/~apt/cs491/gdb.pdf) and [here](https://www.cs.swarthmore.edu/~newhall/cs31/resources/ia32_gdb.php). Also [here](https://www.cs.umb.edu/~cheungr/cs341/Using_gdb_for_Assembly.pdf)
+ 
