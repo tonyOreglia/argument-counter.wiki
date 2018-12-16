@@ -1,14 +1,15 @@
 Recommended Resources in **Bold**
 
 ## Guides / Tutorials
-* [**Say Hello to Assembly (Linux x64)**](https://github.com/0xAX/asm)
-* [**NASM Tutorial**](http://cs.lmu.edu/~ray/notes/nasmtutorial/)
+* ### [**Say Hello to Assembly (Linux x64)**](https://github.com/0xAX/asm)
+* ### [**NASM Tutorial**](http://cs.lmu.edu/~ray/notes/nasmtutorial/)
 * [NASM tutorial](http://cs.lmu.edu/~ray/notes/nasmtutorial/)
 * [Running Assembly on OS X](https://lord.io/blog/2014/assembly-on-osx/)
 * [GDB on OS X](https://lord.io/blog/2014/gdb-on-osx/)
 * [Assembly - Basic Syntax](https://www.tutorialspoint.com/assembly_programming/assembly_basic_syntax.htm)
 * [x86-64 Assembly](http://ian.seyler.me/easy_x86-64/)
 * [Intro to x64 by Intel](https://software.intel.com/en-us/articles/introduction-to-x64-assembly)
+* [Video Series on x86_64 Linux Assembly](https://www.youtube.com/watch?v=VQAKkuLL31g)
 
 
 ## References
