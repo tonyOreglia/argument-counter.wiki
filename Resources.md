@@ -13,7 +13,8 @@ Recommended Resources in **Bold**
 * [x86-64 Assembly](http://ian.seyler.me/easy_x86-64/)
 * [Intro to x64 by Intel](https://software.intel.com/en-us/articles/introduction-to-x64-assembly)
 * [Video Series on x86_64 Linux Assembly](https://www.youtube.com/watch?v=VQAKkuLL31g)
-
+#### DOCKER
+* [Why and How to Use Docker for Development](https://medium.com/travis-on-docker/why-and-how-to-use-docker-for-development-a156c1de3b24)
 
 # References
 #### NASM
