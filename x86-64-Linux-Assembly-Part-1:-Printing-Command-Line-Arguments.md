@@ -1,3 +1,4 @@
+# WIP dec 16, '18
 ## Overview 
 My objective is to write an assembly program that counts the number of unique words in a text file whose name is provided as an argument. 
 
@@ -15,3 +16,5 @@ Further to that, "command line arugments" can be included after the executable n
 $ ./a.out 1 2 3
 ```
 In this case, there are three arguments: 1, 2 and 3. 
+
+### Where are the Command Line Arguments Stored when the Executable is Run
