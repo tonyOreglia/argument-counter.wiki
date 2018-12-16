@@ -1,9 +1,8 @@
 Recommended Resources in **Bold**
 
 ## Guides / Tutorials
-* **[Say Hello to Assembly (Linux x64)](https://github.com/0xAX/asm)**
-* **[NASM Tutorial](http://cs.lmu.edu/~ray/notes/nasmtutorial/) **
-
+* [**Say Hello to Assembly (Linux x64)**](https://github.com/0xAX/asm)
+* [**NASM Tutorial**](http://cs.lmu.edu/~ray/notes/nasmtutorial/)
 * [NASM tutorial](http://cs.lmu.edu/~ray/notes/nasmtutorial/)
 * [Running Assembly on OS X](https://lord.io/blog/2014/assembly-on-osx/)
 * [GDB on OS X](https://lord.io/blog/2014/gdb-on-osx/)
@@ -17,7 +16,7 @@ Recommended Resources in **Bold**
 * [X86-64 w/ Ubuntu](http://www.egr.unlv.edu/~ed/assembly64.pdf)
 * [ld Linker Man Page](https://github.com/kellyi/nasm-gcc-container)
 * [x86_64 NASM Assembly Quick Reference](https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/index.html)
-* Intel® 64 and IA-32 Architectures Software Developer’s Manual [Part 1] (https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/instructionsAM.pdf), [Part 2](https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/instructionsNZ.pdf)
+* Intel® 64 and IA-32 Architectures Software Developer’s Manual [Part 1](https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/instructionsAM.pdf), [Part 2](https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/instructionsNZ.pdf)
 
 
 ## Utilities
