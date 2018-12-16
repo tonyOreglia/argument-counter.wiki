@@ -1,7 +1,6 @@
 Recommended Resources in **Bold**
 
 # Tutorials
-----
 ##### NASM
 * ### [**NASM Tutorial**](http://cs.lmu.edu/~ray/notes/nasmtutorial/)
 * [NASM tutorial](http://cs.lmu.edu/~ray/notes/nasmtutorial/)
@@ -17,7 +16,6 @@ Recommended Resources in **Bold**
 
 
 # References
-----
 #### NASM
 * [x86_64 NASM Assembly Quick Reference](https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/index.html)
 #### LD LINKER
@@ -28,7 +26,6 @@ Recommended Resources in **Bold**
 * Intel® 64 and IA-32 Architectures Software Developer’s Manual [Part 1](https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/instructionsAM.pdf), [Part 2](https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/instructionsNZ.pdf)
 
 # Utilities
-----
 #### Docker
 * [Docker container configured for writing NASM x86 Assembly & C](https://github.com/kellyi/nasm-gcc-container)
 
