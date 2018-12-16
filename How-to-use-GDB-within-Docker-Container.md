@@ -1,7 +1,7 @@
 ### tldr; 
-Find [Dockerfile here](https://github.com/tonyOreglia/unique-word-counter/blob/master/Dockerfile) that support compiling x86-64 assembly code with `nasm`, linking with `gcc` or `ld`, and debugging with `gdb`
+This [Dockerfile](https://github.com/tonyOreglia/unique-word-counter/blob/master/Dockerfile) supports compiling x86-64 assembly code using `nasm`, linking with `gcc` (or `ld`) and debugging with `gdb`
 
-Run Docker container with the option `--cap-add=SYS_PTRACE` and `--security-opt seccomp=unconfined` to use a fully functional `gdb` debugger within the container.
+The Docker container must be run with the options `--cap-add=SYS_PTRACE` and `--security-opt seccomp=unconfined` in order for `gdb` to be fully functional.
 e.g.
 ```
 docker run --rm -it --cap-add=SYS_PTRACE --security-opt seccomp=unconfined -v "$(current_dir)":/app -w /app <DOCKER-IMAGE-NAME>
