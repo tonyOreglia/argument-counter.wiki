@@ -25,7 +25,7 @@ Recommended Resources in **Bold**
 * [X86-64 Assembly Programming](https://www.engr.mun.ca/~anderson/teaching/8894/reference/x86-assembly/)
 * [X86-64 w/ Ubuntu](http://www.egr.unlv.edu/~ed/assembly64.pdf)
 * Intel® 64 and IA-32 Architectures Software Developer’s Manual [Part 1](https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/instructionsAM.pdf), [Part 2](https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/instructionsNZ.pdf)
-#### Call Stack
+#### CALL STACK
 * [Wikipedia](https://en.wikipedia.org/wiki/Call_stack)
 
 # Utilities
