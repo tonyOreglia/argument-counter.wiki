@@ -9,3 +9,4 @@
 3. [Using Docker to Compile, Link, Run and Debug Assembly Language Code](https://github.com/tonyOreglia/unique-word-counter/wiki/Using-Docker-to-Compile,-Link,-Run-and-Debug-Assembly-Language-Code)
 #### x86-64 Assembly Language Programming
 4. [Part 1: Printing Command Line Arguments](https://github.com/tonyOreglia/unique-word-counter/wiki/x86-64-Linux-Assembly-Part-1:-Printing-Command-Line-Arguments)
+6. [Part 2: Sending Function Arguments and Receiving a Return Value](https://github.com/tonyOreglia/unique-word-counter/wiki/Part-2:-Sending-Function-Arguments-and-Receiving-Values-Back)
