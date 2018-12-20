@@ -21,7 +21,7 @@ First off, it will help to have an understanding of the call stack as this is wh
 
 If you are not familiar, [the stack](https://en.wikipedia.org/wiki/Call_stack) is a Last In First Out (LIFO) data structure that resides in the computers RAM. The stack pointer keeps track of the "top" of the stack. In x86_64, the stack pointer is the register `$rpi`. `$rpi` is a pointer to the "Last In" memory address of the stack. The stack pointer can be used to access the stack, or two build in commands can be used: 
 `push` and `pop`. `push` can be used to add a value to the stack, and update `$rpi` to point to this newly added value. `pop` can be used to get the "Last In" value from the stack, and update `$rpi` to point to the next value on the stack. The format of these commands is:
-```
+```Assembly
    push   rcx  ; add the value of $rcx to the stack
    pop    rbx  ; pop the "Last In" stack value into $rbx. In this case, the value of $rcx
 ```
@@ -50,7 +50,7 @@ the stack would look as follows
 The Stack Pointer ($rpi) would be pointing to the top of the stack, i.e. the memory address of the the `argc` value, 4. Of course, these values would all be encoded in binary. 
 
 This program prints out `argc` and the program name with a newline inbetween: 
-```
+```Assembly
 section .data
 
 section .text
