@@ -3,7 +3,7 @@ This [Dockerfile](https://github.com/tonyOreglia/unique-word-counter/blob/master
 
 The Docker container must be run with the options `--cap-add=SYS_PTRACE` and `--security-opt seccomp=unconfined` in order for `gdb` to be fully functional.
 e.g.
-```
+```shell
 docker run --rm -it --cap-add=SYS_PTRACE --security-opt seccomp=unconfined -v "$(current_dir)":/app -w /app <DOCKER-IMAGE-NAME>
 ```
 
@@ -18,12 +18,12 @@ Sounds like `gdb` needs control over addressing space, but Docker is not permitt
 
 ### How to Fix It
 The suggestion found on [Stack Overflow](https://stackoverflow.com/questions/35860527/warning-error-disabling-address-space-randomization-operation-not-permitted) is to run Docker with option 
-```
+```shell
 docker run --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
 ```
 
 Sure enough, including these options seemed to sort out `gdb`. Using these commands to run the Docker container shell, then using `gdb` enables `gdb breakpoints` to work: 
-```
+```gdb
 (gdb) disass _start
 Dump of assembler code for function _start:
    0x00000000004000b0 <+0>:     mov    $0x1,%eax
@@ -45,7 +45,7 @@ Breakpoint 1, _start () at hellow.asm:8
 ```
 
 Unfortunately, there still seemed to be a problem. When attempting to step through a program, I was getting strange behaviour: 
-```
+```gdb
 Breakpoint 1, 0x0000000000400110 in _start ()
 (gdb) s
 Single stepping until exit from function _start,
@@ -60,7 +60,7 @@ I was able to resolve this issue by switching my [base image](https://github.com
 
 
 ### Let's dig in a bit deeper, what are these options doing under the hood? 
-```
+```shell
 docker run --cap-add=SYS_PTRACE --security-opt seccomp=unconfined
 ```
 ...What are `cap-add` and `security-opt` actually doing??
