@@ -4,7 +4,7 @@ This [Dockerfile](https://github.com/tonyOreglia/unique-word-counter/blob/master
 The Docker container must be run with the options `--cap-add=SYS_PTRACE` and `--security-opt seccomp=unconfined` in order for `gdb` to be fully functional.
 e.g.
 ```shell
-docker run --rm -it --cap-add=SYS_PTRACE --security-opt seccomp=unconfined -v "$(current_dir)":/app -w /app <DOCKER-IMAGE-NAME>
+$ docker run --rm -it --cap-add=SYS_PTRACE --security-opt seccomp=unconfined -v "$(current_dir)":/app -w /app <DOCKER-IMAGE-NAME>
 ```
 
 ### Pitfalls
