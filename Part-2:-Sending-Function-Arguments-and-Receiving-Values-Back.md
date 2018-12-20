@@ -19,7 +19,7 @@ All further arguments are also pushed on to the stack.
 Return values are expected to be stored on in register `$rax`. 
 
 Here is an example of code that utilized the conventional registers to use return values and pass arguments to print out a programs command line arguments: 
-```
+```Assembly
 section .data
 
 section .text
