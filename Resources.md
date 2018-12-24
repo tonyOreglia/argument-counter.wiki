@@ -26,6 +26,7 @@ Recommended Resources in **Bold**
 * [X86-64 w/ Ubuntu](http://www.egr.unlv.edu/~ed/assembly64.pdf)
 * Intel® 64 and IA-32 Architectures Software Developer’s Manual [Part 1](https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/instructionsAM.pdf), [Part 2](https://www.cs.uaf.edu/2009/fall/cs301/support/x86_64/instructionsNZ.pdf)
 * [Calling Conventions](https://en.wikipedia.org/wiki/X86_calling_conventions)
+* [Linux System Call Table](http://blog.rchapman.org/posts/Linux_System_Call_Table_for_x86_64/)
 #### CALL STACK
 * [Wikipedia](https://en.wikipedia.org/wiki/Call_stack)
 
