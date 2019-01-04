@@ -74,8 +74,10 @@ There are five basic forms of the define directive −
 |DT|	Define Ten Bytes	|allocates 10 bytes
 
 for example
-`choice		DB	'y'`
-`number		DW	12345`
+```
+choice		DB	'y'
+number		DW	12345
+```
 
 # GDB 
  display (char *) $ecx
