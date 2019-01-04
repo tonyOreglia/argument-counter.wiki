@@ -80,7 +80,14 @@ number		DW	12345
 ```
 
 # GDB 
- display (char *) $ecx
- undisplay 2
+Display the value of ECX register which is a char pointer, e.g. print the string referred to: 
+```
+display (char *) $ecx
+```
+Note, this will display the value at every break of the program execution, including each step if you are stepping through. To stop the behaviour: 
+```
+undisplay 1
+```
+Note that the number may be 2, 3 or something else if you have multiple variables on display mode. 
 
 
