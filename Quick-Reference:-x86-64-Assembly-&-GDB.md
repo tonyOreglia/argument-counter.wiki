@@ -39,6 +39,15 @@ All other registers must be saved by the caller if it wishes to preserve their v
 
 The initial number must be stored in rax. rax can be multiplied by a value in any of the other registers. The result will be stored in rdx:rax.
 
+## Control Flow 
+`JE` - if equal
+`JZ` - if zero
+`JNE` - if not equal
+`JNZ` - if not zero
+`JG` - if first operand is greater than second
+`JGE` - if first operand is greater or equal to second
+`JA` - the same that JG, but performs unsigned comparison
+`JAE` - the same that JGE, but performs unsigned comparison
 
 ## Data Types
 
@@ -49,7 +58,28 @@ The fundamental data types are bytes, words, doublewords, quadwords, and double 
 * `quadword` is 8 bytes
 * `double quadword` is 16 bytes (128 bits).
 
+# .data section 
+
+### syntax
+[variable-name] define-directive initial-value
+
+There are five basic forms of the define directive −
+
+|Directive|	Purpose|	Storage Space|
+|-----|-----|-----
+|DB|	Define Byte	|allocates 1 byte
+|DW|	Define Word	|allocates 2 bytes
+|DD|	Define Doubleword|	allocates 4 bytes
+|DQ|	Define Quadword|allocates 8 bytes
+|DT|	Define Ten Bytes	|allocates 10 bytes
+
+e.g
+choice		DB	'y'
+number		DW	12345
+
 
 # GDB 
  display (char *) $ecx
  undisplay 2
+
+
