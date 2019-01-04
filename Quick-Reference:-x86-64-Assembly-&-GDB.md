@@ -73,10 +73,9 @@ There are five basic forms of the define directive −
 |DQ|	Define Quadword|allocates 8 bytes
 |DT|	Define Ten Bytes	|allocates 10 bytes
 
-e.g
-choice		DB	'y'
-number		DW	12345
-
+for example
+`choice		DB	'y'`
+`number		DW	12345`
 
 # GDB 
  display (char *) $ecx
